@@ -25,12 +25,18 @@ export default {
       if (v && !isNaN(Number(v)) && Number(v) > 0) api.searchParams.set(k, v);
     }
 
+    if (!env.RENTCAST_KEY) return json({ error: "No estimate is available for that address.", code: "no-key" }, 502, cors);
     const r = await fetch(api, { headers: { "X-Api-Key": env.RENTCAST_KEY, Accept: "application/json" } });
-    if (!r.ok) return json({ error: "No estimate is available for that address." }, 502, cors);
+    if (!r.ok) {
+      let why = "";
+      try { const e = await r.json(); why = String(e.message || e.error || "").slice(0, 160); } catch (_) {}
+      return json({ error: "No estimate is available for that address.", code: "rentcast-" + r.status, why }, 502, cors);
+    }
     const d = await r.json();
     const comps = (d.comparables || []).slice(0, 3).map(c => ({
       address: c.formattedAddress, price: c.price, status: c.status, distance: c.distance,
     }));
+    if (!d.priceRangeLow || !d.priceRangeHigh) return json({ error: "No estimate is available for that address.", code: "no-range" }, 502, cors);
     return json({ price: d.price, low: d.priceRangeLow, high: d.priceRangeHigh, comps }, 200, cors);
   },
 };
