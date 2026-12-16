@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Happy Place Journal</title>
+<meta name="description" content="New Jersey real estate news, tips for buyers, sellers, renters and investors, and local guides to towns, events and businesses across the state.">
+<link rel="stylesheet" href="blog.css">
+</head>
+<body>
+<header class="top"><div class="in">
+<a class="logos" href="../index.html"><img src="../img/nsrg-logo-clear.png" alt="N. Smutz Realty Group"><span></span><img class="vri" src="../img/vri-logo-clear.png" alt="VRI Real Estate"></a>
+<nav><a href="../index.html">Home</a><a href="index.html">Blog</a><a href="../index.html#sellers">Home value</a><a href="../index.html#contact">Contact</a></nav>
+</div></header>
+
+<section class="hero"><div class="in">
+<p class="eyebrow">The Happy Place Journal</p>
+<h1>New Jersey real estate, explained. Plus the best of where we live.</h1>
+<p>Market news, practical tips for buyers, sellers, renters and investors, and guides to the towns, events, restaurants and local businesses that make New Jersey home.</p>
+</div></section>
+
+<main class="wrap">
+<div class="filters" id="filters">
+<button class="on" data-cat="all">All</button>
+<button data-cat="market">Market news</button>
+<button data-cat="tips">Tips and advice</button>
+<button data-cat="guide">Town guides</button>
+<button data-cat="events">Events</button>
+</div>
+<div class="grid" id="posts">
+<!-- NEW POSTS GO DIRECTLY BELOW THIS LINE, NEWEST FIRST -->
+<a class="card cat-market" data-cat="market" href="2026-12-16-nj-market-december.html"><div class="band"></div><div class="body"><small>Market news · Dec 16, 2026</small><h2>Where the New Jersey housing market stands this December</h2><p>Prices are still rising, more homes are for sale and mortgage rates are above 7%. What it means for you.</p><span class="go">Read more →</span></div></a>
+<a class="card cat-tips" data-cat="tips" href="2026-12-16-winter-selling-tips.html"><div class="band"></div><div class="body"><small>Tips and advice · Dec 16, 2026</small><h2>Selling your New Jersey home this winter: 7 tips that pay off</h2><p>Winter buyers are serious buyers. Here's how to make your home the one they choose.</p><span class="go">Read more →</span></div></a>
+<a class="card cat-guide" data-cat="guide" href="2026-12-16-keyport-guide.html"><div class="band"></div><div class="body"><small>Town guide · Dec 16, 2026</small><h2>A local's guide to Keyport, the Pearl of the Bayshore</h2><p>Where to eat, shop and spend a day by the water in Keyport.</p><span class="go">Read more →</span></div></a>
+</div>
+</main>
+
+<section class="cta">
+<h2>Have a question about your market?</h2>
+<p>Ask me anything about buying, selling or investing in New Jersey.</p>
+<a href="../index.html#contact">Let's connect</a>
+</section>
+<footer class="foot">N. Smutz Realty Group · Brokered by VRI Real Estate · 55 W Front St, Keyport, NJ 07735 · (732) 570-9782</footer>
+<script>
+(function(){
+var bs=document.querySelectorAll('#filters button'),cs=document.querySelectorAll('#posts .card');
+bs.forEach(function(b){b.addEventListener('click',function(){
+bs.forEach(function(x){x.classList.toggle('on',x===b)});
+var c=b.getAttribute('data-cat');
+cs.forEach(function(k){k.style.display=(c==='all'||k.getAttribute('data-cat')===c)?'':'none'});
+})});
+})();
+</script>
+</body>
+</html>
