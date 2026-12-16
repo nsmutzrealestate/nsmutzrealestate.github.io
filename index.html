@@ -14,6 +14,12 @@ a{color:inherit}
 img{max-width:100%;display:block}
 .proof a,.src a,.lead a{color:inherit;text-decoration:underline;text-underline-offset:2px}
 .v-ok{margin:10px 0 0 !important;padding:12px 14px;background:#f6f4ef;border-left:3px solid #b08d57;color:#14284b !important;font-size:15px !important}
+.v-est{margin:12px 0;padding:16px 18px;background:#f6f4ef;border:1px solid #e3ddd0;color:#14284b}
+.v-est small{display:block;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:#b08d57;margin-top:6px}
+.v-est b{display:block;font-family:Georgia,serif;font-weight:400;font-size:28px;margin:4px 0 8px}
+.v-est ul{margin:4px 0 10px;padding-left:18px;font-size:14px}
+.v-est p{font-size:14px !important;margin:6px 0 0 !important;color:#14284b !important}
+.v-est a{color:inherit;text-decoration:underline}
 </style>
 </head>
 <body>
@@ -218,7 +224,7 @@ img{max-width:100%;display:block}
 </div>
 <div class="form" id="valuation">
 <h3>What's my home worth?</h3>
-<p>Get an instant online estimate now, then a free MLS comp report from Nick built on recent sales near you.</p>
+<p>See an instant estimated value range now, then get a free MLS comp report from Nick built on recent sales near you.</p>
 <label class="field"><span>Property address</span><input id="v-addr" type="text" autocomplete="street-address" placeholder="17 W Front St, Keyport, NJ 07735"></label>
 <div class="row3">
 <label class="field"><span>Beds</span><input id="v-beds" type="number" min="0" inputmode="numeric" placeholder="3"></label>
@@ -231,7 +237,8 @@ img{max-width:100%;display:block}
 <label class="field"><span>Phone</span><input id="v-phone" type="tel" placeholder="(732) 555-0123"></label>
 </div>
 <label class="field"><span>Your name</span><input id="v-name" type="text" autocomplete="name" placeholder="First and last name"></label>
-<a class="btn" id="v-instant" href="https://www.zillow.com/" target="_blank" rel="noopener">1 · See my instant estimate</a>
+<a class="btn" id="v-instant" href="#valuation">1 · See my instant estimate</a>
+<div class="v-est" id="v-est" hidden aria-live="polite"></div>
 <a class="btn btn-gold" id="v-report" href="mailto:nsmutzrealestate@gmail.com?subject=Home%20valuation%20request">2 · Get my free MLS comp report</a>
 <p class="v-msg" id="v-msg" hidden>Please type the property address first.</p>
 <p class="v-ok" id="v-ok" hidden>Thank you! Send the email that just opened. Nick will review your home's numbers and reach out to you within 24 hours.</p>
@@ -530,9 +537,24 @@ var g=function(i){return document.getElementById(i)};
 var msg=g('v-msg');
 function addr(){return (g('v-addr').value||'').trim()}
 function need(e){if(!addr()){e.preventDefault();msg.hidden=false;g('v-addr').focus();return true}msg.hidden=true;return false}
+var WORKER='https://home-value.nsmutzrealestate.workers.dev/';
+var box=g('v-est');
+function money(n){return '$'+Math.round(n).toLocaleString('en-US')}
+function esc(t){return String(t==null?'':t).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 g('v-instant').addEventListener('click',function(e){
+e.preventDefault();
 if(need(e))return;
-this.href='https://www.zillow.com/homes/'+encodeURIComponent(addr().replace(/\s+/g,'-'))+'_rb/';
+var q=new URLSearchParams({address:addr()});
+[['bedrooms','v-beds'],['bathrooms','v-baths'],['squareFootage','v-sqft']].forEach(function(p){var v=g(p[1]).value;if(v)q.set(p[0],v)});
+box.hidden=false;box.innerHTML='<p>Looking up recent sales near your home…</p>';
+fetch(WORKER+'?'+q.toString()).then(function(r){return r.json().then(function(d){return {ok:r.ok,d:d}})}).then(function(x){
+var d=x.d;
+if(!x.ok||!d.low||!d.high){box.innerHTML='<p>We couldn\'t find an estimate for that address. Tap step 2 and Nick will prepare your numbers himself.</p>';return}
+var h='<small>Estimated value range</small><b>'+money(d.low)+' to '+money(d.high)+'</b>';
+if(d.comps&&d.comps.length){h+='<small>Nearby homes used</small><ul>'+d.comps.map(function(c){return '<li>'+esc(c.address)+(c.price?' · '+money(c.price):'')+'</li>'}).join('')+'</ul>'}
+h+='<p>This is an automated estimate from <a href="https://www.rentcast.io/" target="_blank" rel="noopener">RentCast</a> and can miss upgrades and condition. Tap step 2 and Nick will review these numbers and reach out to you within 24 hours.</p>';
+box.innerHTML=h;
+}).catch(function(){box.innerHTML='<p>The instant estimate isn\'t available right now. Tap step 2 and Nick will prepare your numbers himself.</p>'});
 });
 g('v-report').addEventListener('click',function(e){
 if(need(e))return;
