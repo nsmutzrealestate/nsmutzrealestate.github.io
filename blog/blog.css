@@ -47,3 +47,10 @@ article ul,article ol{padding-left:22px;margin:0 0 18px}
 .cta p{margin:0 auto 22px;max-width:560px}
 .cta a{display:inline-block;background:#fff;color:var(--navy);text-decoration:none;padding:14px 24px;font-size:13px;letter-spacing:.14em;text-transform:uppercase}
 .foot{background:var(--soft);border-top:1px solid var(--line);padding:24px 16px;font-size:13px;color:#4a5466;text-align:center}
+
+/* Photos */
+figure.photo{margin:0 0 28px}
+figure.photo img{display:block;width:100%;height:auto;max-height:460px;object-fit:cover;border:1px solid var(--line)}
+figure.photo figcaption{font-size:12.5px;color:var(--muted);margin-top:8px;line-height:1.5}
+figure.photo figcaption a{color:var(--muted)}
+.card img.thumb{display:block;width:100%;aspect-ratio:16/10;object-fit:cover}
