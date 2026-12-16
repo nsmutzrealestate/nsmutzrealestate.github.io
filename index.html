@@ -13,6 +13,7 @@ h1,h2,h3{font-family:Georgia,"Times New Roman",serif;font-weight:400;color:var(-
 a{color:inherit}
 img{max-width:100%;display:block}
 .proof a,.src a,.lead a{color:inherit;text-decoration:underline;text-underline-offset:2px}
+.v-ok{margin:10px 0 0 !important;padding:12px 14px;background:#f6f4ef;border-left:3px solid #b08d57;color:#14284b !important;font-size:15px !important}
 </style>
 </head>
 <body>
@@ -233,6 +234,7 @@ img{max-width:100%;display:block}
 <a class="btn" id="v-instant" href="https://www.zillow.com/" target="_blank" rel="noopener">1 · See my instant estimate</a>
 <a class="btn btn-gold" id="v-report" href="mailto:nsmutzrealestate@gmail.com?subject=Home%20valuation%20request">2 · Get my free MLS comp report</a>
 <p class="v-msg" id="v-msg" hidden>Please type the property address first.</p>
+<p class="v-ok" id="v-ok" hidden>Thank you! Send the email that just opened. Nick will review your home's numbers and reach out to you within 24 hours.</p>
 <p class="fine">Online estimates come from automated models and can miss upgrades, condition and the latest sales. Nick's report uses MLS comparable sales and is free, with no obligation.</p>
 <!-- Instant MLS-based valuation widget (e.g. RPR AVM) goes here once Nick has his embed code. -->
 </div>
@@ -535,6 +537,7 @@ this.href='https://www.zillow.com/homes/'+encodeURIComponent(addr().replace(/\s+
 g('v-report').addEventListener('click',function(e){
 if(need(e))return;
 var lines=['Hi Nick, I would like a free MLS comp report for my home.','','Address: '+addr(),'Beds: '+g('v-beds').value,'Baths: '+g('v-baths').value,'Square feet: '+g('v-sqft').value,'Upgrades or condition: '+g('v-up').value,'Timeline: '+g('v-time').value,'Name: '+g('v-name').value,'Phone: '+g('v-phone').value];
+g('v-ok').hidden=false;
 this.href='mailto:nsmutzrealestate@gmail.com?subject='+encodeURIComponent('Home valuation request: '+addr())+'&body='+encodeURIComponent(lines.join('\n'));
 });
 })();
