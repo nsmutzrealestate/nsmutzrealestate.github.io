@@ -543,7 +543,7 @@ function need(e){
 var miss=!addr()?['v-addr','Please type the property address first.']:!g('v-name').value.trim()?['v-name','Please add your name so Nick can follow up.']:!/^\S+@\S+\.\S+$/.test(g('v-email').value.trim())?['v-email','Please add a valid email address.']:(g('v-phone').value.replace(/\D/g,'').length<10)?['v-phone','Please add your phone number.']:null;
 if(miss){e.preventDefault();msg.textContent=miss[1];msg.hidden=false;g(miss[0]).focus();return true}msg.hidden=true;return false}
 // Paste the Formspree form address here, like https://formspree.io/f/abcdwxyz
-var LEADS='';
+var LEADS='https://formspree.io/f/xeaklqrn';
 var sent={};
 function lead(kind,est){
 var f={_subject:'Home valuation request: '+addr(),Request:kind,Address:addr(),Name:g('v-name').value.trim(),Email:g('v-email').value.trim(),_replyto:g('v-email').value.trim(),Phone:g('v-phone').value.trim(),Beds:g('v-beds').value,Baths:g('v-baths').value,'Square feet':g('v-sqft').value,'Upgrades or condition':g('v-up').value,Timeline:g('v-time').value};
